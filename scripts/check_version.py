@@ -3,7 +3,7 @@
 - history.md 가 이번 커밋에 포함되어야 합니다.
 - history.md 맨 위 버전 = .claude-plugin/plugin.json 의 version
 - 그 버전의 태그(v<버전>)가 아직 없어야 합니다.
-준비는 scripts/new_version.py 가 해 줍니다. 버전을 올리지 않는 커밋(예: 히스토리 재작성)은 SKIP_VERSION=1 로 건너뜁니다.
+준비가 안 되어 있으면 pre-commit 훅이 scripts/new_version.py --auto 로 자동으로 만듭니다. 버전을 올리지 않는 커밋(예: 히스토리 재작성)은 SKIP_VERSION=1 로 건너뜁니다.
 """
 import json
 import os

@@ -104,14 +104,16 @@ Group Post-Clip (공통):  Primary > Contrast > Highlight_Red > WB/TINT > SAT_CS
 
 - **버전과 변경 기록:** 커밋마다 버전을 올리고 [history.md](history.md)에 요약을 남깁니다.
   - 버전명은 커밋한 날짜입니다(`2026.11.29`). 같은 날 두 번째 커밋부터는 `2026.11.29.2`, `2026.11.29.3`처럼 번호를 붙입니다.
-  - 커밋 전에 아래 명령으로 버전을 만듭니다. `history.md`와 `.claude-plugin/plugin.json`의 버전이 함께 갱신됩니다.
+  - **자동:** 평소처럼 커밋만 하면 됩니다. pre-commit 훅이 이번 커밋의 변경 내용(추가·삭제·수정한 파일, Markdown 문서는 바뀐 절 제목)을 보고 요약을 써서 새 버전을 만듭니다. `history.md`와 `.claude-plugin/plugin.json`의 버전이 함께 갱신되어 같은 커밋에 들어갑니다.
+  - **요약을 직접 쓰고 싶을 때:** 커밋 전에 아래 명령을 실행하면 자동 요약 대신 이 요약을 씁니다.
 
     ```bash
     python3 scripts/new_version.py "바뀐 내용 요약 1" "요약 2"
     ```
 
   - 커밋하면 post-commit 훅이 Git 태그 `v<버전>`을 붙입니다. 푸시할 때는 태그도 함께 올립니다(`git push --follow-tags`).
-  - pre-commit 훅은 `history.md`가 커밋에 없거나 버전이 맞지 않으면 커밋을 막습니다.
+  - 버전을 올리지 않아야 하는 커밋(히스토리 재작성 등)은 `SKIP_VERSION=1 git commit ...`으로 건너뜁니다.
+  - `git commit <파일>`처럼 파일을 지정한 커밋은 훅이 추가한 `history.md`가 빠질 수 있습니다. `git add` 후 `git commit`으로 커밋하세요.
 - Dehancer가 없는 환경에서 Group DRX가 어떻게 불러와지는지 확인하셨다면 Issue로 알려 주세요.
 
 ## 라이선스

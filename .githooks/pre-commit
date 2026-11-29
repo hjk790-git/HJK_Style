@@ -1,5 +1,10 @@
 #!/bin/sh
 # 커밋 전 점검 (scripts/install-hooks.sh 로 활성화)
+#  1) 공개 전 점검  2) 이번 커밋용 버전이 없으면 변경 내용을 보고 자동으로 만듦  3) 버전 점검
 top="$(git rev-parse --show-toplevel)"
 python3 "$top/scripts/check_publish.py" || exit 1
+if [ "$SKIP_VERSION" != "1" ] && ! python3 "$top/scripts/check_version.py" >/dev/null 2>&1; then
+  ver="$(python3 "$top/scripts/new_version.py" --auto)" || exit 1
+  echo "새 버전 $ver (history.md 자동 기록)"
+fi
 python3 "$top/scripts/check_version.py" || exit 1
