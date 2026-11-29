@@ -2,6 +2,10 @@
 
 버전명은 커밋한 날짜입니다(같은 날 두 번째부터 `.2`, `.3`). 최신 버전이 위에 옵니다. 각 버전은 Git 태그 `v<버전>`과 짝입니다.
 
+## 2026.11.29.5
+
+- Dehancer 설정 마무리: Film Developer와 Bloom 아래 패널은 기본값(작성자 확인), TODO 제거
+
 ## 2026.11.29.4
 
 - Dehancer Pro 7.4.0 설정값 기입(docs/group-node-guide.md 4장): Input, Film(Fujicolor Pro 400H), Film Compression, Expand, Print(Fujifilm 3513), Color Head, Film Grain(꺼짐), Halation, Bloom

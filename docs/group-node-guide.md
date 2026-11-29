@@ -169,13 +169,9 @@ API로는 OFX 설정을 읽을 수 없어서, 작성자의 Resolve 화면(Dehanc
 | Mask Mode | 꺼짐 |
 | Enabled | 켜짐 |
 
-### 아직 옮기지 못한 패널
+### 그 밖의 패널
 
-스크린샷에서 접혀 있었거나 화면 밖이라 값을 확인하지 못했습니다.
-- **Film Developer**: 패널이 접혀 있어 값이 보이지 않습니다.
-- **Bloom 아래 패널**(Vignette, Gate Weave 등이 있다면): 화면에 없었습니다.
-
-(TODO: 작성자가 펼친 화면을 보고 추가)
+**Film Developer**와 **Bloom 아래 패널**(Vignette, Gate Weave 등)은 모두 Dehancer **기본값 그대로**입니다(작성자 확인).
 
 ## 5. 그룹 DRX를 갱신할 때
 

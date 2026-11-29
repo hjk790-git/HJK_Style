@@ -1,6 +1,6 @@
 {
   "name": "hjk-style",
-  "version": "2026.11.29.4",
+  "version": "2026.11.29.5",
   "description": "HJK Style for DaVinci Resolve Studio: personal travel-film cut editing (BGM drum-hit sync) and color grading (clip/group node templates with Dehancer). Requires DaVinci Resolve Studio and Dehancer Pro (both paid).",
   "author": {
     "name": "hjk790-git",
