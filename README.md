@@ -1,6 +1,6 @@
 # HJK Style for DaVinci Resolve Studio
 
-**버전 <!-- version -->2026.11.29.9<!-- /version -->** · [변경 기록](history.md)
+**버전 <!-- version -->2026.11.29.10<!-- /version -->** · [변경 기록](history.md)
 
 > [!WARNING]
 > **이 저장소는 작성자(HJK)의 개인 영상 스타일을 반복 적용하려고 만든 것입니다.** 일반적인 정답이나 범용 프리셋이 아닙니다.
@@ -45,6 +45,25 @@
 **Keywords:** DaVinci Resolve Studio, color grading, film look, Dehancer, group node, post-clip group grade, node tree, DRX, PowerGrade, color space transform, CST, Sony S-Log3, S-Gamut3.Cine, DaVinci Wide Gamut, DaVinci Intermediate, Rec.709, cut editing, beat sync, music sync, onset detection, travel video, vlog, Resolve scripting API, Python, Claude Code skill, AI agent
 
 ---
+
+## 시작하기
+
+1. **필요 환경**
+   - DaVinci Resolve Studio 19 이상(ColorSlice 도구 때문). 작성자 환경은 21.2, macOS입니다.
+   - Dehancer Pro (OFX)
+   - Python 3 + numpy, ffmpeg
+   - Resolve Preferences > System > General > **External scripting using: Local**
+   - 프로젝트 설정의 색 공간을 아래 [프로젝트 설정](#프로젝트-설정-color-space--transforms) 표대로 맞춥니다.
+2. **Group 룩 설치:** [docs/group-node-guide.md](docs/group-node-guide.md) 2장대로 `looks/HJK_group1_post.drx`를 Group Post-Clip에 적용합니다. 프로젝트마다 한 번, UI에서 직접 해야 합니다(위 IMPORTANT 참고).
+3. **AI 에이전트에서 쓰기 (Claude Code):**
+
+   ```text
+   /plugin marketplace add hjk790-git/HJK_Style
+   /plugin install hjk-style@hjk-style
+   ```
+
+   설치한 뒤 "HJK Style로 컷 편집해줘", "HJK Style로 Color 편집해줘"처럼 요청합니다. 에이전트는 `docs/style.md`를 먼저 읽고 따릅니다.
+4. **사람이 직접 쓰기:** [docs/style.md](docs/style.md)의 1.5절(컬러), 2.5절(컷 편집) 절차를 따릅니다.
 
 ## 무엇이 들어 있나
 
@@ -91,25 +110,6 @@ Group Post-Clip (공통):  Primary > Contrast > Highlight_Red > WB/TINT > SAT_CS
 | Output color space | **Same as Timeline** |
 
 > DaVinci YRGB Color Managed(RCM)나 ACES를 쓰면, Resolve 색 관리와 노드의 CST가 같은 변환을 두 번 하게 되어 색과 노출이 틀어집니다.
-
-## 시작하기
-
-1. **필요 환경**
-   - DaVinci Resolve Studio 19 이상(ColorSlice 도구 때문). 작성자 환경은 21.2, macOS입니다.
-   - Dehancer Pro (OFX)
-   - Python 3 + numpy, ffmpeg
-   - Resolve Preferences > System > General > **External scripting using: Local**
-   - 프로젝트 설정의 색 공간을 위 [프로젝트 설정](#프로젝트-설정-color-space--transforms) 표대로 맞춥니다.
-2. **Group 룩 설치:** [docs/group-node-guide.md](docs/group-node-guide.md) 2장대로 `looks/HJK_group1_post.drx`를 Group Post-Clip에 적용합니다. 프로젝트마다 한 번, UI에서 직접 해야 합니다(위 IMPORTANT 참고).
-3. **AI 에이전트에서 쓰기 (Claude Code):**
-
-   ```text
-   /plugin marketplace add hjk790-git/HJK_Style
-   /plugin install hjk-style@hjk-style
-   ```
-
-   설치한 뒤 "HJK Style로 컷 편집해줘", "HJK Style로 Color 편집해줘"처럼 요청합니다. 에이전트는 `docs/style.md`를 먼저 읽고 따릅니다.
-4. **사람이 직접 쓰기:** [docs/style.md](docs/style.md)의 1.5절(컬러), 2.5절(컷 편집) 절차를 따릅니다.
 
 ## 주의사항
 
