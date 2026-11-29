@@ -18,7 +18,7 @@ HJK Style의 룩은 **Group 1의 Post-Clip 노드 10개**에 들어 있습니다
 | 4 | WB/TINT | HDR 휠 | 화이트 밸런스와 틴트 | 켜짐 |
 | 5 | SAT_CS | ColorSlice | 채도 | 켜짐 |
 | 6 | ColorSlice | ColorSlice | 색상별 밀도·채도 | 켜짐 |
-| 7 | **Dehancer Pro** | OFX: Dehancer Pro (+ Custom Curves) | 필름 에뮬레이션(필름 톤, 그레인, 할레이션 등) | 켜짐 |
+| 7 | **Dehancer Pro** | OFX: Dehancer Pro (+ Custom Curves) | 필름 에뮬레이션(필름 톤, 할레이션, 블룸 등) | 켜짐 |
 | 8 | Output CST | OFX: Color Space Transform | DWG / DI → Rec.709 Gamma 2.4 | 켜짐 |
 | 9 | LUMvsSAT | Lum vs Sat 커브 | 밝기별 채도 미세 조정 | 켜짐 |
 | 10 | B/Ofs | HDR 휠 | 블랙 오프셋(Group 2에서만 켬) | **꺼짐** |
@@ -66,21 +66,116 @@ HJK Style의 룩은 **Group 1의 Post-Clip 노드 10개**에 들어 있습니다
 
 ### 3.3 Dehancer 없이 보이는 차이
 
-- 필름 톤 곡선, 그레인, 할레이션, 필름 색 반응이 빠집니다.
+- 필름 톤 곡선과 필름 색 반응(Fujicolor Pro 400H → Fujifilm 3513 프린트), 필름 압축, Color Head 톤, 할레이션, 블룸이 빠집니다. 그레인은 원래 꺼져 있어 차이가 없습니다.
 - 그래서 1.4절(docs/style.md)의 측정값보다 대비와 색 분리가 달라집니다. 이 상태의 결과물을 HJK Style 완성본으로 보지 않습니다.
 
 ## 4. Dehancer Pro 설정값
 
-API로는 OFX 설정을 읽을 수 없어서, 작성자가 직접 적습니다.
+API로는 OFX 설정을 읽을 수 없어서, 작성자의 Resolve 화면(Dehancer Pro 7.4.0, Group 1의 7번 노드)을 보고 옮겨 적었습니다. 표에 없는 값은 Dehancer 기본값입니다.
+
+**핵심 요약:** Fujicolor Pro 400H 네거티브 → Film Compression(Impact 30) → Fujifilm 3513 프린트, Color Head로 그림자 −10·하이라이트 +5 톤, 할레이션 70, 블룸 30. 그레인은 **꺼져 있습니다.**
+
+### Input
 
 | 항목 | 값 |
 |---|---|
-| 버전 | 7.4.0 |
-| Film profile | (TODO: 작성자 기입) |
-| Print / Film Compression | (TODO) |
-| Grain | (TODO) |
-| Halation / Bloom | (TODO) |
-| 기타 | (TODO) |
+| Source | **DVR WG/Intermediate** (작업 공간 그대로 입력. Vendor/Camera/Format은 선택 안 함) |
+| Exposure Comp. | 0.000 |
+| Temperature Comp. | 0.0 |
+| Tint Comp. | 0.0 |
+| Defringe / Defringe Radius | 50.0 / 50.0 |
+| Defringe Enabled | 꺼짐 |
+
+> Source가 `DVR WG/Intermediate`이므로, Dehancer 앞의 노드는 모두 DaVinci Wide Gamut / DaVinci Intermediate 공간이어야 합니다. 카메라가 바뀌어도 이 값은 그대로 두고, Clip의 Input CST만 바꿉니다.
+
+### Film
+
+| 항목 | 값 |
+|---|---|
+| Profile | **Fujicolor Pro 400H** |
+| Push/Pull (Ev) | 0.000 |
+| Enabled | 켜짐 |
+
+### Film Compression
+
+| 항목 | 값 |
+|---|---|
+| Impact | **30.0** |
+| White Point | 100.0 |
+| Tonal Range | 30.0 |
+| Color Density | 50.0 |
+| Enabled | 켜짐 |
+
+### Expand
+
+| 항목 | 값 |
+|---|---|
+| Black Point | 0.00 |
+| White Point | 100.0 |
+| Color Mode | Normal |
+| Enabled | 켜짐 |
+
+### Print
+
+| 항목 | 값 |
+|---|---|
+| Profile | **Fujifilm 3513 Print film** |
+| Target White | 0.000 |
+| Exposure (Ev) | 0.000 |
+| Tonal Contrast | 0.0 |
+| Color Density | 0.0 |
+| Saturation | 100.0 |
+| Analogue Range Limiter | 꺼짐 |
+| Enabled | 켜짐 |
+
+### Color Head
+
+| 항목 | 값 |
+|---|---|
+| Yellow − Blue | 0.0 |
+| Magenta − Green | 0.0 |
+| Cyan − Red | 0.0 |
+| Gang | 꺼짐 |
+| Shadows Tone | **−10.0** |
+| Midtones Tone | 0.0 |
+| Highlights Tone | **+5.0** |
+| Preserve Exposure | 100.0 |
+| Impact | 100.0 |
+| Enabled | 켜짐 |
+
+### Film Grain
+
+| 항목 | 값 |
+|---|---|
+| Profile | 65 mm ISO 250 |
+| Amount | 15.0 |
+| Enabled | **꺼짐** (켤 때 쓰는 값만 저장되어 있음) |
+
+### Halation
+
+| 항목 | 값 |
+|---|---|
+| Profile | 65 mm / 70 mm |
+| Amplify | **70.0** |
+| Mask Mode | 꺼짐 |
+| Enabled | 켜짐 |
+
+### Bloom
+
+| 항목 | 값 |
+|---|---|
+| Profile | 35 mm / Super 35 |
+| Amplify | **30.0** |
+| Mask Mode | 꺼짐 |
+| Enabled | 켜짐 |
+
+### 아직 옮기지 못한 패널
+
+스크린샷에서 접혀 있었거나 화면 밖이라 값을 확인하지 못했습니다.
+- **Film Developer**: 패널이 접혀 있어 값이 보이지 않습니다.
+- **Bloom 아래 패널**(Vignette, Gate Weave 등이 있다면): 화면에 없었습니다.
+
+(TODO: 작성자가 펼친 화면을 보고 추가)
 
 ## 5. 그룹 DRX를 갱신할 때
 

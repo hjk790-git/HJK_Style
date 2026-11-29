@@ -2,6 +2,12 @@
 
 버전명은 커밋한 날짜입니다(같은 날 두 번째부터 `.2`, `.3`). 최신 버전이 위에 옵니다. 각 버전은 Git 태그 `v<버전>`과 짝입니다.
 
+## 2026.11.29.4
+
+- Dehancer Pro 7.4.0 설정값 기입(docs/group-node-guide.md 4장): Input, Film(Fujicolor Pro 400H), Film Compression, Expand, Print(Fujifilm 3513), Color Head, Film Grain(꺼짐), Halation, Bloom
+- 3.3절과 노드 표의 Dehancer 설명을 실제 설정에 맞게 수정
+- 남은 TODO: Film Developer, Bloom 아래 패널
+
 ## 2026.11.29.3
 
 - 커밋 시 버전 자동 생성: pre-commit 훅이 변경 내용(파일, Markdown 절 제목)을 보고 history.md 요약과 버전을 자동으로 만듦
