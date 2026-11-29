@@ -1,3 +1,5 @@
 #!/bin/sh
-# 공개 전 점검 (scripts/install-hooks.sh 로 활성화)
-exec python3 "$(git rev-parse --show-toplevel)/scripts/check_publish.py"
+# 커밋 전 점검 (scripts/install-hooks.sh 로 활성화)
+top="$(git rev-parse --show-toplevel)"
+python3 "$top/scripts/check_publish.py" || exit 1
+python3 "$top/scripts/check_version.py" || exit 1

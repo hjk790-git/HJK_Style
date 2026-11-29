@@ -1,0 +1,8 @@
+#!/bin/sh
+# 커밋 뒤 plugin.json 의 버전으로 태그 v<버전>을 붙입니다 (이미 있으면 건너뜀).
+[ "$SKIP_VERSION" = "1" ] && exit 0
+top="$(git rev-parse --show-toplevel)"
+ver="$(python3 -c "import json;print(json.load(open('$top/.claude-plugin/plugin.json'))['version'])")"
+if ! git rev-parse -q --verify "refs/tags/v$ver" >/dev/null; then
+  git tag -a "v$ver" -m "v$ver" && echo "태그 v$ver 생성"
+fi

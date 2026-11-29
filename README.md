@@ -102,6 +102,16 @@ Group Post-Clip (공통):  Primary > Contrast > Highlight_Red > WB/TINT > SAT_CS
   sh scripts/install-hooks.sh
   ```
 
+- **버전과 변경 기록:** 커밋마다 버전을 올리고 [history.md](history.md)에 요약을 남깁니다.
+  - 버전명은 커밋한 날짜입니다(`2026.11.29`). 같은 날 두 번째 커밋부터는 `2026.11.29.2`, `2026.11.29.3`처럼 번호를 붙입니다.
+  - 커밋 전에 아래 명령으로 버전을 만듭니다. `history.md`와 `.claude-plugin/plugin.json`의 버전이 함께 갱신됩니다.
+
+    ```bash
+    python3 scripts/new_version.py "바뀐 내용 요약 1" "요약 2"
+    ```
+
+  - 커밋하면 post-commit 훅이 Git 태그 `v<버전>`을 붙입니다. 푸시할 때는 태그도 함께 올립니다(`git push --follow-tags`).
+  - pre-commit 훅은 `history.md`가 커밋에 없거나 버전이 맞지 않으면 커밋을 막습니다.
 - Dehancer가 없는 환경에서 Group DRX가 어떻게 불러와지는지 확인하셨다면 Issue로 알려 주세요.
 
 ## 라이선스
