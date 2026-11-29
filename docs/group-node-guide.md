@@ -2,7 +2,7 @@
 
 HJK Style의 룩은 **Group 1의 Post-Clip 노드 10개**에 들어 있습니다. 이 문서는 그 노드를 내 프로젝트에 설치하는 방법입니다. Dehancer가 없는 환경에서도 노드 구성을 같게 만드는 방법을 함께 설명합니다.
 
-- 파일: [`looks/HJK_group1_post.drx`](../looks/HJK_group1_post.drx)
+- 파일: [`looks/HJK_group1_post.drx`](../looks/HJK_group1_post.drx) — 작성자 프로젝트의 **최종 Group 1**에서 내보낸 것(2026-11-29)
 - 필요 환경: DaVinci Resolve Studio 19 이상(ColorSlice 도구 때문). 작성자 환경은 21.2입니다.
 - 필요 플러그인: Dehancer Pro (OFX, 유료). 작성자 환경은 7.4.0입니다.
 
@@ -18,7 +18,7 @@ HJK Style의 룩은 **Group 1의 Post-Clip 노드 10개**에 들어 있습니다
 | 4 | WB/TINT | HDR 휠 | 화이트 밸런스와 틴트 | 켜짐 |
 | 5 | SAT_CS | ColorSlice | 채도 | 켜짐 |
 | 6 | ColorSlice | ColorSlice | 색상별 밀도·채도 | 켜짐 |
-| 7 | **Dehancer Pro** | OFX: Dehancer Pro (+ Custom Curves) | 필름 에뮬레이션(필름 톤, 할레이션, 블룸 등) | 켜짐 |
+| 7 | **Dehancer Pro** | OFX: Dehancer Pro | 필름 에뮬레이션(필름 톤, 할레이션, 블룸 등) | 켜짐 |
 | 8 | Output CST | OFX: Color Space Transform | DWG / DI → Rec.709 Gamma 2.4 | 켜짐 |
 | 9 | LUMvsSAT | Lum vs Sat 커브 | 밝기별 채도 미세 조정 | 켜짐 |
 | 10 | B/Ofs | HDR 휠 | 블랙 오프셋(Group 2에서만 켬) | **꺼짐** |

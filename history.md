@@ -2,6 +2,12 @@
 
 버전명은 커밋한 날짜입니다(같은 날 두 번째부터 `.2`, `.3`). 최신 버전이 위에 옵니다. 각 버전은 Git 태그 `v<버전>`과 짝입니다.
 
+## 2026.11.29.6
+
+- Group 1 DRX 교체: 작성자 프로젝트의 최종 Group 1에서 새로 내보낸 정리본(예전 스틸의 Dehancer 노드 안 Custom Curves 제거)
+- docs/resolve-api-notes.md: 새 버전의 그레이드 복사, DRX 적용 조건, 스틸로 그룹 DRX 내보내기, App Store판 내보내기 폴더 제약 추가
+- tools/check_group.py --drx: 그레이드를 비운 버전에 적용, 실패 시 다음 클립으로 재시도
+
 ## 2026.11.29.5
 
 - Dehancer 설정 마무리: Film Developer와 Bloom 아래 패널은 기본값(작성자 확인), TODO 제거

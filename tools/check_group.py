@@ -27,17 +27,27 @@ def show(g):
 if sys.argv[1] == "--drx":
     path = os.path.abspath(sys.argv[2])
     tl = project.GetCurrentTimeline()
-    x = tl.GetItemListInTrack("video", 1)[0]
-    cur = x.GetCurrentVersion()["versionName"]
-    x.AddVersion("_drx_check", 0)
-    x.LoadVersionByName("_drx_check", 0)
-    try:
-        ok = x.GetNodeGraph().ApplyGradeFromDRX(path, 0)
-        print("apply:", ok)
-        show(x.GetNodeGraph())
-    finally:
-        x.LoadVersionByName(cur, 0)
-        x.DeleteVersionByName("_drx_check", 0)
+    # DRX 는 현재 타임라인의 아이템에만, 그리고 그레이드를 비운 버전에만 제대로 적용된다.
+    # (AddVersion 은 현재 그레이드를 복사하므로 ResetAllGrades 로 비운다.)
+    # 클립에 따라(예: 화면 녹화 파일) 적용되지 않을 수 있어, 노드가 들어올 때까지 다음 클립으로 넘어간다.
+    for x in (tl.GetItemListInTrack("video", 1) or [])[:10]:
+        cur = x.GetCurrentVersion()["versionName"]
+        x.AddVersion("_drx_check", 0)
+        x.LoadVersionByName("_drx_check", 0)
+        try:
+            x.GetNodeGraph().ResetAllGrades()
+            x.GetNodeGraph().ApplyGradeFromDRX(path, 0)
+            g = x.GetNodeGraph()
+            if g.GetNumNodes() > 1:
+                print(f"적용한 클립: {x.GetName()}")
+                show(g)
+                break
+        finally:
+            x.LoadVersionByName(cur, 0)
+            x.DeleteVersionByName("_drx_check", 0)
+    else:
+        print("DRX를 적용할 수 있는 클립을 찾지 못했습니다(현재 타임라인 V1 앞쪽 10개). "
+              "타임라인에 따라 API 적용이 안 될 때가 있으니, 다른 타임라인을 현재 타임라인으로 열고 다시 실행하세요.")
 else:
     groups = {g.GetName(): g for g in project.GetColorGroupsList()}
     show(groups[sys.argv[1]].GetPostClipNodeGraph())
