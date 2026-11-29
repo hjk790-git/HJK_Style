@@ -27,6 +27,10 @@ elif m.group(1) != ver:
     problems.append(f"history.md 맨 위 버전({m.group(1)})과 plugin.json version({ver})이 다릅니다.")
 if ver and subprocess.run(["git", "rev-parse", "-q", "--verify", f"refs/tags/v{ver}"], capture_output=True).returncode == 0:
     problems.append(f"태그 v{ver} 가 이미 있습니다. new_version.py 로 다음 버전을 만드세요.")
+readme = subprocess.run(["git", "show", ":README.md"], capture_output=True, text=True).stdout
+rv = re.search(r"<!-- version -->(.*?)<!-- /version -->", readme)
+if rv and rv.group(1) != ver:
+    problems.append(f"README 맨 위 버전({rv.group(1)})과 plugin.json version({ver})이 다릅니다.")
 if problems:
     print("버전 점검 실패:\n  " + "\n  ".join(problems))
     sys.exit(1)

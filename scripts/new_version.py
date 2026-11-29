@@ -17,7 +17,7 @@ import re
 import subprocess
 import sys
 
-HIST, PJ = "history.md", ".claude-plugin/plugin.json"
+HIST, PJ, README = "history.md", ".claude-plugin/plugin.json", "README.md"
 HEADER = ("# 변경 기록 (history)\n\n버전명은 커밋한 날짜입니다(같은 날 두 번째부터 `.2`, `.3`). "
           "최신 버전이 위에 옵니다. 각 버전은 Git 태그 `v<버전>`과 짝입니다.\n\n")
 
@@ -95,7 +95,24 @@ def main():
     data["version"] = version
     open(PJ, "w", encoding="utf-8").write(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
     subprocess.run(["git", "add", HIST, PJ])
+    set_readme_version(version)
     print(version)
+
+
+def set_readme_version(version):
+    """README 맨 위의 <!-- version -->...<!-- /version --> 을 바꾼다.
+    작업 트리와 스테이징 영역을 따로 고쳐서, README 의 다른 미스테이징 수정은 커밋에 섞이지 않게 한다."""
+    pat = re.compile(r"(<!-- version -->).*?(<!-- /version -->)")
+    rep = rf"\g<1>{version}\g<2>"
+    if os.path.exists(README):
+        s = open(README, encoding="utf-8").read()
+        open(README, "w", encoding="utf-8").write(pat.sub(rep, s))
+    staged = subprocess.run(["git", "show", f":{README}"], capture_output=True)
+    if staged.returncode == 0:
+        new = pat.sub(rep, staged.stdout.decode("utf-8")).encode("utf-8")
+        blob = subprocess.run(["git", "hash-object", "-w", "--stdin"], input=new, capture_output=True).stdout.decode().strip()
+        mode = git("ls-files", "-s", README).split()[0]
+        subprocess.run(["git", "update-index", "--cacheinfo", f"{mode},{blob},{README}"])
 
 
 main()
