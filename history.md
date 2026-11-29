@@ -2,6 +2,10 @@
 
 버전명은 커밋한 날짜입니다(같은 날 두 번째부터 `.2`, `.3`). 최신 버전이 위에 옵니다. 각 버전은 Git 태그 `v<버전>`과 짝입니다.
 
+## 2026.11.29.8
+
+- README: 프로젝트 설정(Color Space & Transforms) 추가 — DaVinci YRGB, 분리 안 함, Timeline Rec.709 Gamma 2.4, Output Same as Timeline, RCM·ACES 사용 시 이중 변환 주의
+
 ## 2026.11.29.7
 
 - README: 그룹 룩 설치를 중요 사항(IMPORTANT)으로 추가 — 프로젝트마다 한 번 Resolve UI에서 직접 설치해야 함(API 불가), 설치 4단계와 PowerGrade 공유 팁

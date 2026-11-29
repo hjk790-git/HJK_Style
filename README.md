@@ -76,6 +76,20 @@ Group Post-Clip (공통):  Primary > Contrast > Highlight_Red > WB/TINT > SAT_CS
   - 그 사이 노드는 모두 작업 공간에서 동작합니다.
 - 다른 카메라로 찍은 클립은 Input CST만 바꿉니다(위 IMPORTANT 참고).
 
+### 프로젝트 설정 (Color Space & Transforms)
+
+색 변환은 모두 노드의 CST가 맡습니다. 그래서 프로젝트 색 관리는 **비관리형(DaVinci YRGB)**으로 두고, 타임라인 색 공간을 최종 출력과 같은 Rec.709 Gamma 2.4로 맞춥니다.
+`File > Project Settings > Color Management > Color Space & Transforms`
+
+| 항목 | 값 |
+|---|---|
+| Color science | **DaVinci YRGB** |
+| Use separate color space and gamma | 끔 |
+| Timeline color space | **Rec.709 Gamma 2.4** |
+| Output color space | **Same as Timeline** |
+
+> DaVinci YRGB Color Managed(RCM)나 ACES를 쓰면, Resolve 색 관리와 노드의 CST가 같은 변환을 두 번 하게 되어 색과 노출이 틀어집니다.
+
 ## 시작하기
 
 1. **필요 환경**
@@ -83,6 +97,7 @@ Group Post-Clip (공통):  Primary > Contrast > Highlight_Red > WB/TINT > SAT_CS
    - Dehancer Pro (OFX)
    - Python 3 + numpy, ffmpeg
    - Resolve Preferences > System > General > **External scripting using: Local**
+   - 프로젝트 설정의 색 공간을 위 [프로젝트 설정](#프로젝트-설정-color-space--transforms) 표대로 맞춥니다.
 2. **Group 룩 설치:** [docs/group-node-guide.md](docs/group-node-guide.md) 2장대로 `looks/HJK_group1_post.drx`를 Group Post-Clip에 적용합니다. 프로젝트마다 한 번, UI에서 직접 해야 합니다(위 IMPORTANT 참고).
 3. **AI 에이전트에서 쓰기 (Claude Code):**
 
