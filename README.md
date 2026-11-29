@@ -1,6 +1,6 @@
 # HJK Style for DaVinci Resolve Studio
 
-**버전 <!-- version -->2026.11.29.10<!-- /version -->** · [변경 기록](history.md)
+**버전 <!-- version -->2026.11.29.11<!-- /version -->** · [변경 기록](history.md)
 
 > [!WARNING]
 > **이 저장소는 작성자(HJK)의 개인 영상 스타일을 반복 적용하려고 만든 것입니다.** 일반적인 정답이나 범용 프리셋이 아닙니다.
@@ -29,6 +29,11 @@
 
 ## English summary
 
+> [!WARNING]
+> **This repository exists to re-apply the author's (HJK's) personal video style.** It is not a general-purpose preset.
+> It **requires paid software:** **DaVinci Resolve Studio** (the free version has no external scripting API) and **Dehancer Pro** (OFX plugin, the core of the look).
+> The color pipeline assumes **Sony S-Log3 / S-Gamut3.Cine** footage; for other cameras, change the Input CST. The group look must be installed **once per project by hand** in the Resolve UI. Please read this README before use.
+
 **HJK Style** is a personal travel-film style for **DaVinci Resolve Studio**. It is packaged so that AI coding agents (Claude Code, etc.) can apply it repeatedly through the Resolve scripting API.
 
 - **Color grading:** a two-level node setup.
@@ -47,6 +52,10 @@
 ---
 
 ## 시작하기
+
+> [!TIP]
+> 아래 과정을 사람이 직접 설정하기보다는 **AI 에이전트(Claude Code 등)를 활용하기를 추천합니다.**
+> 단, 유료 소프트웨어 설치와 그룹 룩(Group 1) 설치는 사람이 직접 해야 합니다.
 
 1. **필요 환경**
    - DaVinci Resolve Studio 19 이상(ColorSlice 도구 때문). 작성자 환경은 21.2, macOS입니다.
