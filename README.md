@@ -13,6 +13,18 @@
 > (예: Canon C-Log3 → Cinema Gamut / Canon Log 3, Panasonic V-Log → V-Gamut / V-Log, Fujifilm F-Log2 → F-Gamut / F-Log2, Apple Log → Rec.2020 / Apple Log)
 > 출력 쪽(Group의 Output CST)은 바꾸지 않습니다. 이 설정이 틀리면 노출과 색이 모두 어긋납니다.
 
+> [!IMPORTANT]
+> **룩(Group 1 Post-Clip 노드)은 프로젝트마다 처음 한 번, 사람이 Resolve 화면에서 직접 설치해야 합니다.**
+> Resolve API로는 그룹의 노드 트리에 DRX를 넣을 수 없습니다(호출하면 `False`). 그래서 AI 에이전트도 이 단계만은 대신하지 못합니다.
+> 한 번 설치하면 그다음은 자동입니다. 에이전트가 클립을 Group 1에 넣으면 룩이 바로 적용되고, 클립 노드·노출 조정도 API로 처리합니다.
+>
+> 1. Color 페이지 → Gallery → PowerGrade 앨범에서 `looks/HJK_group1_post.drx`를 **Import**합니다.
+> 2. 클립 하나를 오른쪽 클릭 → **Groups → Add into a New Group** → 이름을 `Group 1`로 합니다.
+> 3. 노드 편집기 모드를 **Group Post-Clip**으로 바꿉니다.
+> 4. Gallery의 스틸을 오른쪽 클릭 → **Apply Grade**를 누릅니다.
+>
+> PowerGrade 앨범은 모든 프로젝트에서 공유되므로, 다음 프로젝트부터는 2~4번만 하면 됩니다. 자세한 내용은 [docs/group-node-guide.md](docs/group-node-guide.md) 2장을 보세요.
+
 ## English summary
 
 **HJK Style** is a personal travel-film style for **DaVinci Resolve Studio**. It is packaged so that AI coding agents (Claude Code, etc.) can apply it repeatedly through the Resolve scripting API.
@@ -71,7 +83,7 @@ Group Post-Clip (공통):  Primary > Contrast > Highlight_Red > WB/TINT > SAT_CS
    - Dehancer Pro (OFX)
    - Python 3 + numpy, ffmpeg
    - Resolve Preferences > System > General > **External scripting using: Local**
-2. **Group 룩 설치:** [docs/group-node-guide.md](docs/group-node-guide.md) 2장대로 `looks/HJK_group1_post.drx`를 Group Post-Clip에 적용합니다. API로는 그룹에 적용할 수 없어서 UI에서 한 번 해야 합니다.
+2. **Group 룩 설치:** [docs/group-node-guide.md](docs/group-node-guide.md) 2장대로 `looks/HJK_group1_post.drx`를 Group Post-Clip에 적용합니다. 프로젝트마다 한 번, UI에서 직접 해야 합니다(위 IMPORTANT 참고).
 3. **AI 에이전트에서 쓰기 (Claude Code):**
 
    ```text
