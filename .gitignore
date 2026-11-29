@@ -1,0 +1,20 @@
+# 영상·음악·대용량 파일은 올리지 않습니다
+*.mov
+*.mp4
+*.MP4
+*.mxf
+*.webm
+*.wav
+*.flac
+*.mp3
+*.aac
+*.braw
+*.r3d
+# 개인 작업 산출물
+work/
+reference/
+*.jpg
+*.jpeg
+*.png
+.DS_Store
+__pycache__/

@@ -1,2 +1,111 @@
-# HJK_Style
-HJK_Style for Davinci Resolve Studio
+# HJK Style for DaVinci Resolve Studio
+
+> [!WARNING]
+> **이 저장소는 작성자(HJK)의 개인 영상 스타일을 반복 적용하려고 만든 것입니다.** 일반적인 정답이나 범용 프리셋이 아닙니다.
+>
+> **필수 유료 소프트웨어:**
+> - **DaVinci Resolve Studio** (유료). 무료판 DaVinci Resolve는 외부 스크립팅 API를 지원하지 않습니다.
+> - **Dehancer Pro** (유료 OFX 플러그인). 룩의 핵심 노드라서 없으면 룩이 완성되지 않습니다. 없는 환경에서 노드 구성을 맞추는 방법은 [docs/group-node-guide.md](docs/group-node-guide.md)에 있습니다.
+
+> [!IMPORTANT]
+> **컬러는 Sony S-Log3 / S-Gamut3.Cine 촬영본을 기준으로 만들어졌습니다.**
+> 다른 카메라나 다른 프로파일로 찍은 클립을 쓰려면, Clip 노드의 **Input CST**에서 **Input Color Space**와 **Input Gamma**를 그 카메라 기종과 촬영 프로파일에 맞게 반드시 바꿔야 합니다.
+> (예: Canon C-Log3 → Cinema Gamut / Canon Log 3, Panasonic V-Log → V-Gamut / V-Log, Fujifilm F-Log2 → F-Gamut / F-Log2, Apple Log → Rec.2020 / Apple Log)
+> 출력 쪽(Group의 Output CST)은 바꾸지 않습니다. 이 설정이 틀리면 노출과 색이 모두 어긋납니다.
+
+## English summary
+
+**HJK Style** is a personal travel-film style for **DaVinci Resolve Studio**. It is packaged so that AI coding agents (Claude Code, etc.) can apply it repeatedly through the Resolve scripting API.
+
+- **Color grading:** a two-level node setup.
+  - A shared **Group Post-Clip** node tree (10 nodes) sets the overall look. It includes **Dehancer Pro** film emulation and an Output CST to Rec.709 Gamma 2.4.
+  - Per-clip node templates (8 nodes) handle clip-to-clip variation: Input CST from Sony S-Log3/S-Gamut3.Cine, NR, contrast, and exposure via CDL Offset.
+- **Cut editing:**
+  - Static shots run about 5 s each, with varied lengths.
+  - In/Out points are chosen by camera-shake analysis.
+  - Clips are arranged by shooting date and time of day, with blackouts at mood changes.
+  - Cuts are synced to the BGM's actual drum hits (onset detection), not just the beat grid.
+- **Tools:** Python scripts for BPM/onset detection, shot-stability analysis, timeline dumps, look measurement, and DRX sanitizing, plus sanitized DRX templates for the clip and group nodes.
+- **Requirements:** DaVinci Resolve Studio (paid) and Dehancer Pro (paid). Footage is assumed to be Sony S-Log3/S-Gamut3.Cine; other cameras must change the Input CST.
+
+**Keywords:** DaVinci Resolve Studio, color grading, film look, Dehancer, group node, post-clip group grade, node tree, DRX, PowerGrade, color space transform, CST, Sony S-Log3, S-Gamut3.Cine, DaVinci Wide Gamut, DaVinci Intermediate, Rec.709, cut editing, beat sync, music sync, onset detection, travel video, vlog, Resolve scripting API, Python, Claude Code skill, AI agent
+
+---
+
+## 무엇이 들어 있나
+
+| 경로 | 내용 |
+|---|---|
+| [docs/style.md](docs/style.md) | **규칙 원본.** 컬러·컷 편집 규칙과 학습 수치 |
+| [docs/group-node-guide.md](docs/group-node-guide.md) | **Group 노드(룩) 설치 가이드.** Dehancer 없는 환경 대응 포함 |
+| [docs/resolve-api-notes.md](docs/resolve-api-notes.md) | Resolve 스크립팅 API 동작과 함정 |
+| [skills/hjk-style/SKILL.md](skills/hjk-style/SKILL.md) | AI 에이전트(Claude Code)용 스킬 |
+| `looks/` | DRX 템플릿: Group 1 Post-Clip, Clip 기본형, Clip 어두운 샷용 |
+| `tools/` | 분석·확인 스크립트: BPM, 드럼 히트, 흔들림, 타임라인 덤프, 룩 측정, 그룹 확인 |
+| `scripts/` | 공개 전 점검, DRX 개인 정보 제거, 커밋 훅 설치 |
+
+## Color 노드 사용법
+
+```
+Clip (클립마다):        NR > Input CST > Cont > Y-Curve > Primary > Sky_Blue > Sharpen > Haze
+                                   ↓ DaVinci Wide Gamut / DaVinci Intermediate
+Group Post-Clip (공통):  Primary > Contrast > Highlight_Red > WB/TINT > SAT_CS > ColorSlice > Dehancer Pro
+                         > Output CST > LUMvsSAT > B/Ofs
+```
+
+- **전체 톤은 Group Post-Clip에서 정합니다.**
+  - 대비, 하이라이트, 화이트 밸런스, 채도, 필름 에뮬레이션(Dehancer), 출력 변환이 모두 여기 있습니다.
+  - 같은 그룹의 모든 클립에 똑같이 적용되므로, 룩을 바꾸려면 그룹 노드를 고칩니다.
+- **Clip 노드에서는 클립마다의 차이(variation)만 조절합니다.**
+  - 노출(Primary의 CDL Offset), 어두운 샷의 노이즈 제거, Y-Curve 정도입니다.
+  - 색감 자체는 클립 노드에서 틀지 않습니다.
+- **CST는 짝으로 동작합니다.**
+  - Clip의 Input CST가 작업 공간(DWG/DI)으로 바꾸고, Group의 Output CST가 Rec.709 Gamma 2.4로 내보냅니다.
+  - 그 사이 노드는 모두 작업 공간에서 동작합니다.
+- 다른 카메라로 찍은 클립은 Input CST만 바꿉니다(위 IMPORTANT 참고).
+
+## 시작하기
+
+1. **필요 환경**
+   - DaVinci Resolve Studio 19 이상(ColorSlice 도구 때문). 작성자 환경은 21.2, macOS입니다.
+   - Dehancer Pro (OFX)
+   - Python 3 + numpy, ffmpeg
+   - Resolve Preferences > System > General > **External scripting using: Local**
+2. **Group 룩 설치:** [docs/group-node-guide.md](docs/group-node-guide.md) 2장대로 `looks/HJK_group1_post.drx`를 Group Post-Clip에 적용합니다. API로는 그룹에 적용할 수 없어서 UI에서 한 번 해야 합니다.
+3. **AI 에이전트에서 쓰기 (Claude Code):**
+
+   ```text
+   /plugin marketplace add hjk790-git/HJK_Style
+   /plugin install hjk-style@hjk-style
+   ```
+
+   설치한 뒤 "HJK Style로 컷 편집해줘", "HJK Style로 Color 편집해줘"처럼 요청합니다. 에이전트는 `docs/style.md`를 먼저 읽고 따릅니다.
+4. **사람이 직접 쓰기:** [docs/style.md](docs/style.md)의 1.5절(컬러), 2.5절(컷 편집) 절차를 따릅니다.
+
+## 주의사항
+
+- **원본을 건드리지 않습니다.** 모든 작업은 새 로컬 버전(`Claude_vN`)과 새 타임라인(또는 복제본)에서 합니다.
+- **API로 못 하는 것:** 아래는 사람이 UI에서 해야 합니다.
+  - 그룹 노드에 DRX 적용
+  - 커브·윈도우·Qualifier 값 바꾸기
+  - OFX(Dehancer, CST) 파라미터 읽기·쓰기
+- **기준 데이터가 적습니다.** 학습 수치는 작성자 작품 1편과 몇 번의 실전 작업에서 나온 경향입니다.
+- **SDR(Rec.709 Gamma 2.4)만** 다룹니다.
+- **개인 정보:** 이 저장소에는 영상·음악·인물 이미지를 넣지 않습니다. DRX 파일은 개인 경로와 썸네일을 지운 정리본입니다.
+
+## 기여와 업데이트
+
+- 규칙은 이 저장소가 원본입니다. 바뀐 규칙은 `docs/style.md`에 먼저 반영합니다.
+- 커밋 전 점검 훅을 켜 두세요. 개인 경로, 이메일, 대용량·미디어 파일, DRX 개인 정보를 막습니다.
+
+  ```bash
+  sh scripts/install-hooks.sh
+  ```
+
+- Dehancer가 없는 환경에서 Group DRX가 어떻게 불러와지는지 확인하셨다면 Issue로 알려 주세요.
+
+## 라이선스
+
+- 코드(`tools/`, `scripts/`): MIT License ([LICENSE](LICENSE))
+- 문서와 룩(`docs/`, `skills/`, `looks/`): CC BY 4.0
+- DaVinci Resolve와 Dehancer는 각 회사의 상표입니다. 이 저장소는 그 회사들과 관계가 없습니다.

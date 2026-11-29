@@ -1,0 +1,10 @@
+{
+  "name": "hjk-style",
+  "version": "0.1.0",
+  "description": "HJK Style for DaVinci Resolve Studio: personal travel-film cut editing (BGM drum-hit sync) and color grading (clip/group node templates with Dehancer). Requires DaVinci Resolve Studio and Dehancer Pro (both paid).",
+  "author": { "name": "hjk790-git", "url": "https://github.com/hjk790-git" },
+  "homepage": "https://github.com/hjk790-git/HJK_Style",
+  "repository": "https://github.com/hjk790-git/HJK_Style",
+  "license": "MIT",
+  "keywords": ["davinci-resolve", "color-grading", "video-editing", "dehancer", "beat-sync", "claude-code-skill"]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "hjk-style",
+  "owner": { "name": "hjk790-git", "url": "https://github.com/hjk790-git" },
+  "plugins": [
+    {
+      "name": "hjk-style",
+      "source": "./",
+      "description": "HJK Style for DaVinci Resolve Studio (cut editing + color grading). Requires DaVinci Resolve Studio and Dehancer Pro (paid)."
+    }
+  ]
+}
