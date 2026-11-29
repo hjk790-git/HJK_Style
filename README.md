@@ -1,6 +1,6 @@
 # HJK Style for DaVinci Resolve Studio
 
-**버전 <!-- version -->2026.11.29.11<!-- /version -->** · [변경 기록](history.md)
+**버전 <!-- version -->2026.11.29.12<!-- /version -->** · [변경 기록](history.md)
 
 > [!WARNING]
 > **이 저장소는 작성자(HJK)의 개인 영상 스타일을 반복 적용하려고 만든 것입니다.** 일반적인 정답이나 범용 프리셋이 아닙니다.

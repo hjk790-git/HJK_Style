@@ -21,10 +21,9 @@ HJK Style의 룩은 **Group 1의 Post-Clip 노드 10개**에 들어 있습니다
 | 7 | **Dehancer Pro** | OFX: Dehancer Pro | 필름 에뮬레이션(필름 톤, 할레이션, 블룸 등) | 켜짐 |
 | 8 | Output CST | OFX: Color Space Transform | DWG / DI → Rec.709 Gamma 2.4 | 켜짐 |
 | 9 | LUMvsSAT | Lum vs Sat 커브 | 밝기별 채도 미세 조정 | 켜짐 |
-| 10 | B/Ofs | HDR 휠 | 블랙 오프셋(Group 2에서만 켬) | **꺼짐** |
+| 10 | B/Ofs | HDR 휠 | 블랙 오프셋 | **꺼짐** |
 
 - Clip 쪽 Input CST(S-Log3 / S-Gamut3.Cine → DWG / DI)와 8번 Output CST가 짝입니다. 다른 카메라를 쓰면 Clip 쪽 Input CST만 바꿉니다.
-- Group 2는 같은 구성에서 10번 B/Ofs를 켜고, 2번 Contrast를 비운 변형입니다.
 
 ## 2. 설치 (Resolve UI에서)
 

@@ -33,12 +33,8 @@ Group Post-Clip:  Primary > Contrast > Highlight_Red > WB/TINT > SAT_CS > ColorS
 
 ### 1.2 그룹 (Group Post-Clip = 룩)
 
-| 그룹 | 용도 | 차이 |
-|---|---|---|
-| **Group 1** | 기본 룩. 거의 모든 샷(51/52) | `B/Ofs` 꺼짐, `Contrast`에 Log Grade 사용 |
-| **Group 2** | 예외 샷용(기준 작품에서는 1샷) | `B/Ofs` 켜짐, `Contrast` 비어 있음 |
-
-- 새 클립은 Group 1에 넣습니다.
+- 룩은 **Group 1** 하나만 씁니다. 모든 클립을 Group 1에 넣습니다.
+- Group 1은 `Contrast`에 Log Grade를 쓰고, `B/Ofs`는 꺼 둡니다.
 - Group 1 노드 구성과 설치 방법은 [group-node-guide.md](group-node-guide.md)에 있습니다. Dehancer가 없는 환경에서 구성하는 방법도 거기에 있습니다.
 - Group 노드의 수치(Dehancer, ColorSlice, 커브 등)는 API로 읽고 쓸 수 없습니다. 룩은 공유한 DRX를 그대로 씁니다.
 
